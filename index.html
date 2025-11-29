@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista Serenity Resort & Spa</title>
+    
+    <!-- Custom Favicon (Logo) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23D4AF37' stroke-width='6'><path d='M20 25 L50 85 L80 25' stroke-linecap='round' stroke-linejoin='round'/><circle cx='50' cy='25' r='12' fill='%23D4AF37'/></svg>" type="image/svg+xml">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CCS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A028',
+                            600: '#B08D22',
+                        },
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-gray-700 antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 text-white py-4 bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-serif font-bold tracking-wider flex items-center gap-3">
+                <!-- Custom SVG Logo -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-10 h-10 fill-none stroke-gold-400" stroke-width="6">
+                    <path d="M20 25 L50 85 L80 25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="50" cy="25" r="12" class="fill-gold-400 stroke-none"/>
+                </svg>
+                VISTA SERENITY
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <a href="#home" class="hover:text-gold-400 transition">Home</a>
+                <a href="#rooms" class="hover:text-gold-400 transition">Rooms</a>
+                <a href="#facilities" class="hover:text-gold-400 transition">Amenities</a>
+                <a href="#offers" class="hover:text-gold-400 transition">Offers</a>
+                <a href="#contact" class="hover:text-gold-400 transition">Contact</a>
+                <button onclick="openBookingModal()" class="bg-gold-500 hover:bg-gold-600 text-white px-6 py-2 rounded-sm transition">
+                    Book Now
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl focus:outline-none">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 absolute top-full left-0 w-full shadow-lg">
+            <div class="flex flex-col p-6 space-y-4 text-center">
+                <a href="#home" class="mobile-link hover:text-gold-400">Home</a>
+                <a href="#rooms" class="mobile-link hover:text-gold-400">Rooms</a>
+                <a href="#facilities" class="mobile-link hover:text-gold-400">Amenities</a>
+                <a href="#offers" class="mobile-link hover:text-gold-400">Offers</a>
+                <a href="#contact" class="mobile-link hover:text-gold-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen relative flex items-center justify-center">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/40"></div>
+        
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl">
+            <p class="text-gold-400 uppercase tracking-[0.2em] mb-4 font-bold text-sm fade-in-up">Welcome to Paradise</p>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight fade-in-up" style="animation-delay: 0.2s">
+                Experience Luxury <br> Like Never Before
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto fade-in-up" style="animation-delay: 0.4s">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </p>
+            <div class="fade-in-up" style="animation-delay: 0.6s">
+                <a href="#rooms" class="border border-white hover:bg-white hover:text-slate-900 px-8 py-3 uppercase tracking-widest text-sm transition duration-300">
+                    Explore Rooms
+                </a>
+            </div>
+        </div>
+
+        <!-- Booking Widget (Overlapping Bottom) -->
+        <div class="absolute bottom-0 left-0 w-full translate-y-1/2 z-20 px-4 hidden md:block">
+            <div class="container mx-auto bg-white shadow-2xl p-6 rounded-sm flex flex-wrap justify-between items-end gap-4 max-w-5xl">
+                <div class="flex-1">
+                    <label class="block text-xs uppercase text-gray-500 font-bold mb-1">Check-in</label>
+                    <input type="date" class="w-full border-b border-gray-300 focus:border-gold-500 outline-none py-2 text-gray-700">
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs uppercase text-gray-500 font-bold mb-1">Check-out</label>
+                    <input type="date" class="w-full border-b border-gray-300 focus:border-gold-500 outline-none py-2 text-gray-700">
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs uppercase text-gray-500 font-bold mb-1">Guests</label>
+                    <select class="w-full border-b border-gray-300 focus:border-gold-500 outline-none py-2 text-gray-700 bg-transparent">
+                        <option>1 Adult</option>
+                        <option>2 Adults</option>
+                        <option>2 Adults, 1 Child</option>
+                        <option>Family (4+)</option>
+                    </select>
+                </div>
+                <button onclick="openBookingModal()" class="bg-slate-900 hover:bg-gold-500 text-white px-8 py-3 uppercase text-sm font-bold tracking-wider transition duration-300">
+                    Check Availability
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-24 bg-gray-50 mt-12">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1 relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 bg-gold-200 rounded-full opacity-50 z-0"></div>
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hotel Interior" class="relative z-10 rounded-lg shadow-xl w-full object-cover h-[400px]">
+                <div class="absolute -bottom-6 -right-6 bg-white p-6 shadow-lg z-20 hidden md:block max-w-xs">
+                    <p class="font-serif italic text-xl text-gold-600">"Best Luxury Hotel 2024"</p>
+                    <p class="text-xs text-gray-500 mt-2 uppercase tracking-wide">- Travel Weekly Awards</p>
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <h3 class="text-gold-500 font-bold uppercase tracking-widest text-sm mb-2">Our Story</h3>
+                <h2 class="font-serif text-4xl text-slate-900 mb-6">A Tradition of Luxury & Hospitality</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                </p>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-700"><i class="bi bi-check-circle-fill text-gold-500 mr-3"></i> 5-Star Concierge Service</li>
+                    <li class="flex items-center text-gray-700"><i class="bi bi-check-circle-fill text-gold-500 mr-3"></i> Private Beach Access</li>
+                    <li class="flex items-center text-gray-700"><i class="bi bi-check-circle-fill text-gold-500 mr-3"></i> Michelin-Star Dining</li>
+                </ul>
+                <a href="#contact" class="text-slate-900 font-bold border-b-2 border-gold-500 hover:text-gold-500 transition pb-1">Read More About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-gold-500 font-bold uppercase tracking-widest text-sm mb-2">Accommodations</h3>
+                <h2 class="font-serif text-4xl text-slate-900">Rooms & Suites</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Room 1 -->
+                <!-- Added flex, flex-col, h-full to container, and flex-grow to content wrapper -->
+                <div class="group bg-white shadow-lg hover:shadow-2xl transition duration-300 rounded-sm overflow-hidden flex flex-col h-full">
+                    <div class="relative overflow-hidden h-64 shrink-0">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Deluxe Room" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white px-3 py-1 text-sm font-bold text-slate-900">$250/night</div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl text-slate-900 mb-2">Deluxe Ocean View</h3>
+                        <p class="text-gray-500 mb-4 text-sm flex-grow">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+                        <div class="flex gap-4 text-gray-400 mb-6 text-sm">
+                            <span><i class="bi bi-people-fill"></i> 2 Guests</span>
+                            <span><i class="bi bi-wifi"></i> Wifi</span>
+                            <span><i class="bi bi-cup-hot"></i> Breakfast</span>
+                        </div>
+                        <button onclick="openBookingModal('Deluxe Ocean View')" class="w-full border border-slate-900 text-slate-900 py-3 uppercase text-xs font-bold tracking-widest hover:bg-slate-900 hover:text-white transition mt-auto">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="group bg-white shadow-lg hover:shadow-2xl transition duration-300 rounded-sm overflow-hidden border-t-4 border-gold-500 flex flex-col h-full">
+                    <div class="relative overflow-hidden h-64 shrink-0">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Executive Suite" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-gold-500 text-white px-3 py-1 text-sm font-bold">$450/night</div>
+                    </div>
+                    <div class="p-8 relative flex flex-col flex-grow">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-gold-500 text-white text-xs px-4 py-1 rounded-full uppercase tracking-wide">Most Popular</div>
+                        <h3 class="font-serif text-2xl text-slate-900 mb-2">Executive Suite</h3>
+                        <p class="text-gray-500 mb-4 text-sm flex-grow">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+                        <div class="flex gap-4 text-gray-400 mb-6 text-sm">
+                            <span><i class="bi bi-people-fill"></i> 3 Guests</span>
+                            <span><i class="bi bi-droplet"></i> Jacuzzi</span>
+                            <span><i class="bi bi-tv"></i> Smart TV</span>
+                        </div>
+                        <button onclick="openBookingModal('Executive Suite')" class="w-full bg-slate-900 text-white py-3 uppercase text-xs font-bold tracking-widest hover:bg-gold-500 transition mt-auto">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="group bg-white shadow-lg hover:shadow-2xl transition duration-300 rounded-sm overflow-hidden flex flex-col h-full">
+                    <div class="relative overflow-hidden h-64 shrink-0">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Presidential Suite" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-white px-3 py-1 text-sm font-bold text-slate-900">$800/night</div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="font-serif text-2xl text-slate-900 mb-2">Presidential Villa</h3>
+                        <p class="text-gray-500 mb-4 text-sm flex-grow">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate.</p>
+                        <div class="flex gap-4 text-gray-400 mb-6 text-sm">
+                            <span><i class="bi bi-people-fill"></i> 6 Guests</span>
+                            <span><i class="bi bi-water"></i> Pool</span>
+                            <span><i class="bi bi-person-badge"></i> Butler</span>
+                        </div>
+                        <button onclick="openBookingModal('Presidential Villa')" class="w-full border border-slate-900 text-slate-900 py-3 uppercase text-xs font-bold tracking-widest hover:bg-slate-900 hover:text-white transition mt-auto">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities -->
+    <section id="facilities" class="py-20 bg-slate-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h3 class="text-gold-500 font-bold uppercase tracking-widest text-sm mb-2">Amenities</h3>
+                    <h2 class="font-serif text-4xl mb-6">World-Class Facilities</h2>
+                    <p class="text-gray-400 mb-8">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <i class="bi bi-water text-4xl text-gold-500 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Infinity Pool</h4>
+                                <p class="text-xs text-gray-400 mt-1">Lorem ipsum dolor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="bi bi-flower1 text-4xl text-gold-500 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Serenity Spa</h4>
+                                <p class="text-xs text-gray-400 mt-1">Lorem ipsum dolor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="bi bi-cup-straw text-4xl text-gold-500 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Gourmet Dining</h4>
+                                <p class="text-xs text-gray-400 mt-1">Lorem ipsum dolor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="bi bi-bicycle text-4xl text-gold-500 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Fitness Center</h4>
+                                <p class="text-xs text-gray-400 mt-1">Lorem ipsum dolor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1571896349842-6e53ce41be03?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="rounded-lg translate-y-8 shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="rounded-lg shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section id="offers" class="py-20 bg-gold-500 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="container mx-auto px-6 text-center relative z-10 text-white">
+            <h2 class="font-serif text-4xl mb-4">Summer Escape Package</h2>
+            <p class="text-xl mb-8">Lorem ipsum dolor sit amet, consectetur adipiscing elit. <span class="font-bold text-slate-900 bg-white px-2 py-1 rounded">20% OFF</span>.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <div class="bg-white/20 backdrop-blur-sm p-4 rounded-lg">
+                    <span class="block text-3xl font-bold">Free</span>
+                    <span class="text-sm uppercase">Breakfast</span>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm p-4 rounded-lg">
+                    <span class="block text-3xl font-bold">Free</span>
+                    <span class="text-sm uppercase">Airport Transfer</span>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm p-4 rounded-lg">
+                    <span class="block text-3xl font-bold">$50</span>
+                    <span class="text-sm uppercase">Spa Credit</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-gold-500 font-bold uppercase tracking-widest text-sm mb-2">Our Gallery</h3>
+                <h2 class="font-serif text-4xl text-slate-900">A Glimpse of Paradise</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 h-[600px] md:h-[500px]">
+                <div class="col-span-2 row-span-2 overflow-hidden rounded-lg relative group">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <p class="text-white font-serif text-2xl">Main Pool</p>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-lg relative group">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg relative group">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+                <div class="col-span-2 overflow-hidden rounded-lg relative group">
+                    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="font-serif text-4xl text-center text-slate-900 mb-12">Guest Reviews</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <div class="text-gold-500 mb-4 text-xs">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h5 class="font-bold text-sm">Sarah Jenkins</h5>
+                            <p class="text-xs text-gray-500">London, UK</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <div class="text-gold-500 mb-4 text-xs">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h5 class="font-bold text-sm">Michael Cruz</h5>
+                            <p class="text-xs text-gray-500">Manila, PH</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <div class="text-gold-500 mb-4 text-xs">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h5 class="font-bold text-sm">Elena Rodriguez</h5>
+                            <p class="text-xs text-gray-500">Madrid, ES</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ & Policies -->
+    <section class="py-16 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="font-serif text-3xl text-center text-slate-900 mb-8">FAQ & Policies</h2>
+            <div class="space-y-4">
+                <details class="group bg-gray-50 p-4 rounded-lg cursor-pointer">
+                    <summary class="font-bold flex justify-between items-center list-none text-slate-800">
+                        What are the check-in and check-out times?
+                        <span class="transition group-open:rotate-180"><i class="bi bi-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-3 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                </details>
+                <details class="group bg-gray-50 p-4 rounded-lg cursor-pointer">
+                    <summary class="font-bold flex justify-between items-center list-none text-slate-800">
+                        Is breakfast included in the room rate?
+                        <span class="transition group-open:rotate-180"><i class="bi bi-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-3 text-sm">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </details>
+                <details class="group bg-gray-50 p-4 rounded-lg cursor-pointer">
+                    <summary class="font-bold flex justify-between items-center list-none text-slate-800">
+                        What is the cancellation policy?
+                        <span class="transition group-open:rotate-180"><i class="bi bi-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-3 text-sm">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="bg-slate-900 text-white">
+        <div class="grid md:grid-cols-2">
+            <!-- Map (Placeholder Image as iframe replacement) -->
+            <div class="h-[500px] w-full bg-gray-700 relative group overflow-hidden">
+                 <!-- Using an image to represent map to avoid API keys, but simulates integration -->
+                 <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover opacity-60">
+                 <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                     <div class="bg-white text-slate-900 p-4 rounded shadow-lg text-center">
+                         <i class="bi bi-geo-alt-fill text-red-500 text-2xl"></i>
+                         <p class="font-bold">Vista Serenity Resort</p>
+                         <p class="text-xs">123 Coastal Road, Paradise City</p>
+                         <button class="mt-2 text-xs text-blue-600 underline pointer-events-auto">View on Google Maps</button>
+                     </div>
+                 </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="p-12 md:p-20 flex flex-col justify-center">
+                <h3 class="text-gold-500 font-bold uppercase tracking-widest text-sm mb-2">Get in Touch</h3>
+                <h2 class="font-serif text-3xl mb-8">Contact Us</h2>
+                <form onsubmit="event.preventDefault(); alert('Message sent successfully!');" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <input type="text" placeholder="Name" class="bg-transparent border-b border-gray-600 py-3 focus:border-gold-500 outline-none w-full placeholder-gray-500 transition">
+                        <input type="email" placeholder="Email" class="bg-transparent border-b border-gray-600 py-3 focus:border-gold-500 outline-none w-full placeholder-gray-500 transition">
+                    </div>
+                    <input type="text" placeholder="Subject" class="bg-transparent border-b border-gray-600 py-3 focus:border-gold-500 outline-none w-full placeholder-gray-500 transition">
+                    <textarea placeholder="Message" rows="3" class="bg-transparent border-b border-gray-600 py-3 focus:border-gold-500 outline-none w-full placeholder-gray-500 transition"></textarea>
+                    
+                    <button type="submit" class="bg-gold-500 text-white px-8 py-3 uppercase tracking-widest text-sm hover:bg-gold-600 transition w-max">Send Message</button>
+                </form>
+
+                <div class="mt-12 grid grid-cols-2 gap-4 text-sm text-gray-400">
+                    <div>
+                        <p class="text-white font-bold mb-1">Address</p>
+                        <p>123 Ocean Drive, Palawan</p>
+                    </div>
+                    <div>
+                        <p class="text-white font-bold mb-1">Contact</p>
+                        <p>+63 912 345 6789</p>
+                        <p>reservations@vistahotel.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-gray-400 py-12 text-sm border-t border-gray-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-2xl font-serif text-white block mb-2">VISTA SERENITY</span>
+                <p>&copy; 2024 Hotel Demo. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-6 text-xl">
+                <a href="#" class="hover:text-gold-500 transition"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="hover:text-gold-500 transition"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="hover:text-gold-500 transition"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="hover:text-gold-500 transition"><i class="bi bi-tripadvisor"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal (Hidden by default) -->
+    <div id="bookingModal" class="fixed inset-0 z-[100] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeBookingModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white w-full max-w-lg rounded-lg shadow-2xl p-8 animate-fade-in-up">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-400 hover:text-red-500">
+                <i class="bi bi-x-lg text-xl"></i>
+            </button>
+            
+            <h3 class="font-serif text-2xl text-slate-900 mb-6">Complete Reservation</h3>
+            <p id="selectedRoomText" class="text-gold-500 font-bold uppercase text-xs mb-4">General Booking</p>
+
+            <form onsubmit="handleBooking(event)" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1">Check In</label>
+                        <input type="date" required class="w-full border border-gray-300 p-2 rounded focus:border-gold-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1">Check Out</label>
+                        <input type="date" required class="w-full border border-gray-300 p-2 rounded focus:border-gold-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1">Full Name</label>
+                    <input type="text" required class="w-full border border-gray-300 p-2 rounded focus:border-gold-500 outline-none">
+                </div>
+
+                <!-- Payment Integration Simulation -->
+                <div class="pt-4 border-t border-gray-100">
+                    <p class="text-sm font-bold text-slate-900 mb-3">Payment Method</p>
+                    <div class="flex gap-4 mb-4">
+                        <label class="flex items-center gap-2 cursor-pointer border p-2 rounded w-full hover:border-gold-500">
+                            <input type="radio" name="payment" checked class="accent-gold-500">
+                            <i class="bi bi-credit-card"></i> Card
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer border p-2 rounded w-full hover:border-gold-500">
+                            <input type="radio" name="payment" class="accent-gold-500">
+                            <i class="bi bi-paypal"></i> PayPal
+                        </label>
+                    </div>
+                    <input type="text" placeholder="Card Number" class="w-full border border-gray-300 p-2 rounded focus:border-gold-500 outline-none mb-2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="MM/YY" class="w-full border border-gray-300 p-2 rounded focus:border-gold-500 outline-none">
+                        <input type="text" placeholder="CVC" class="w-full border border-gray-300 p-2 rounded focus:border-gold-500 outline-none">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-slate-900 text-white py-3 rounded hover:bg-gold-500 transition font-bold mt-4">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message Toast -->
+    <div id="successToast" class="fixed bottom-5 right-5 bg-green-600 text-white px-6 py-4 rounded shadow-lg transform translate-y-24 transition duration-300 z-[101]">
+        <div class="flex items-center gap-3">
+            <i class="bi bi-check-circle-fill text-xl"></i>
+            <div>
+                <h4 class="font-bold">Booking Confirmed!</h4>
+                <p class="text-xs text-green-100">We have sent a confirmation email.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
